@@ -3,7 +3,7 @@
 Tre esperienze statiche in un solo progetto Vercel, senza dipendenze runtime e senza chiamate API a consumo. L'app precedente nel root del repository rimane intatta.
 
 - `/index.html`: magazine Orologi.news con quattro guide originali, categorie e collegamenti agli strumenti.
-- `/shop/index.html`: marketplace ancora privo di feed verificati; comparatore di annunci inseriti dall'utente (costo totale + spedizione, confronto per modello/referenza/condizione), catalogo locale ricercabile con filtri, preferiti persistenti, dettaglio e link alla fonte. Nessun checkout, garanzia o verifica dichiarati senza servizio reale.
+- `/shop/index.html`: marketplace ancora privo di feed verificati; comparatore di annunci inseriti dall'utente (costo totale + spedizione, confronto per modello/referenza/condizione), catalogo locale ricercabile con filtri, preferiti persistenti, dettaglio e link alla fonte. Ricerca con suggerimenti per marca/modello, directory di famiglie, ricerche salvate locali e bozza privata di vendita esportabile. Nessun checkout, garanzia o verifica dichiarati senza servizio reale.
 - `/app/index.html`: inventario personale con aggiunta, ricerca, modifica, rimozione, import/export JSON, CSV protetto dalle formule e riepilogo delle stime personali. Dati esclusivamente in localStorage. Manifest PWA: non include sincronizzazione, autenticazione o offline completo.
 - Dominio principale: orologi.news; riscritture per le home orologi.shop e orologi.app previste in vercel.json. I link interni funzionano anche con un unico dominio di collaudo.
 - Il prototipo è noindex; rimuovere i blocchi di indicizzazione solo dopo verifica dominio, privacy, condizioni, asset/immagini e feed. Nessun dato di prezzo o disponibilità pubblicato se non verificato.

@@ -48,6 +48,19 @@ with sync_playwright() as pw:
  page.locator("#max-price").fill("960");assert page.locator(".catalog-card").count()==1
  page.locator("#reset-filters").click();page.get_by_role("button",name="Rolex",exact=True).click();assert page.locator(".catalog-card").count()==0
  page.locator("#reset-filters").click()
+ page.locator("#discovery-query").fill("Omega")
+ assert page.locator("#search-suggestions").is_visible()
+ assert page.get_by_role("option",name="Omega Speedmaster Modello").is_visible()
+ page.locator("#discovery-query").press("ArrowDown");page.locator("#discovery-query").press("Enter")
+ assert page.locator("#offer-search").input_value()=="Omega Speedmaster"
+ page.locator("#save-search").click();assert page.locator("#saved-searches").is_visible()
+ page.reload();assert page.locator("#saved-searches").is_visible()
+ page.locator("#saved-search-list button").first.click();assert page.locator("#offer-search").input_value()=="Omega Speedmaster"
+ page.locator("#reset-filters").click()
+ for n,v in {"brand":"Test","model":"Draft","ref":"TEST1","price":"120"}.items():page.locator(f'#seller-form [name="{n}"]').fill(v)
+ page.locator('#seller-form button[type=submit]').click();assert 'Non è stata pubblicata' in page.locator('#seller-status').inner_text()
+ page.reload();assert page.locator('#seller-form [name="model"]').input_value()=="Draft"
+ page.once("dialog",lambda d:d.accept());page.locator('#discard-draft').click();assert page.locator('#seller-form [name="model"]').input_value()==""
  page.screenshot(path="/tmp/orologi-shop-test.png",full_page=True)
  # Collection: CRUD, partial estimate, reload, search and export/import.
  page.goto(base+"/app/index.html")
