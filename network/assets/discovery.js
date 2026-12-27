@@ -7,11 +7,13 @@
  {brand:'Patek Philippe',model:'Calatrava',category:'Classici',image:'calatrava.jpg'},
  {brand:'Audemars Piguet',model:'Royal Oak',category:'Sportivi',image:'royal-oak.jpg'},
  {brand:'Tudor',model:'Black Bay Chrono',category:'Cronografi',image:'black-bay.jpg'},
- {brand:'Rolex',model:'Cosmograph Daytona',category:'Cronografi',image:'daytona.jpg'}
+ {brand:'Rolex',model:'Cosmograph Daytona',category:'Cronografi',image:'daytona.jpg'},
+ {brand:'Seiko',model:'SPB143',category:'Subacquei',image:'seiko-spb143.jpg'},
+ {brand:'Tissot',model:'PRX Powermatic 80',category:'Sportivi',image:'tissot-prx.jpg'}
  ];
  const brands=['Rolex','Omega','Patek Philippe','Audemars Piguet','Tudor','Seiko','Cartier','Breitling','IWC','Longines','TAG Heuer','Panerai','Citizen','Grand Seiko','Tissot'];
  const send=query=>document.dispatchEvent(new CustomEvent('orologi:discovery',{detail:{query}}));
- const directory=document.querySelector('#model-directory');for(const m of models){const b=Oro.el('button','model-card');b.type='button';const visual=Oro.el('span','model-photo');const photo=document.createElement('img');photo.src='/assets/watches/'+m.image;photo.alt=m.brand+' '+m.model;photo.decoding='async';photo.addEventListener('error',()=>{photo.remove();visual.textContent='Foto non disponibile';});visual.append(photo);const info=Oro.el('span','model-copy');info.append(Oro.el('span','model-brand',m.brand),Oro.el('strong','',m.model),Oro.el('span','model-category',m.category));b.append(visual,info,Oro.el('span','model-action','→'));b.addEventListener('click',()=>send(m.brand+' '+m.model));directory.append(b);}
+ const directory=document.querySelector('#model-directory');for(const m of models){const b=Oro.el('button','model-card');b.type='button';const visual=Oro.el('span','model-photo');const photo=document.createElement('img');photo.src='/assets/watches/'+m.image;photo.alt=m.brand+' '+m.model;photo.decoding='async';photo.loading='lazy';photo.addEventListener('error',()=>{photo.remove();visual.textContent='Foto non disponibile';});visual.append(photo);const info=Oro.el('span','model-copy');info.append(Oro.el('span','model-brand',m.brand),Oro.el('strong','',m.model),Oro.el('span','model-category',m.category));b.append(visual,info,Oro.el('span','model-action','→'));b.addEventListener('click',()=>send(m.brand+' '+m.model));directory.append(b);}
  const form=document.querySelector('#discovery-form'),input=document.querySelector('#discovery-query'),box=document.querySelector('#search-suggestions');let rows=[],active=-1;
  function hide(){box.hidden=true;input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant');active=-1;}
  function select(query){input.value=query;hide();send(query);}
