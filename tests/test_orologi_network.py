@@ -34,6 +34,20 @@ with sync_playwright() as pw:
  assert "70,00" in page.locator("#offer-list .summary").inner_text()
  assert "Test B" in page.locator("#offer-list .item").first.inner_text()
  page.reload();assert page.locator("#offer-list .item").count()==2
+ assert page.locator(".catalog-card").count()==2
+ page.locator("#offer-search").fill("Test A");assert page.locator(".catalog-card").count()==1
+ page.locator("#offer-search").fill("");page.locator("#sort-select").select_option("price-asc")
+ assert "Test B" in page.locator(".catalog-card").first.inner_text()
+ page.locator(".catalog-card").first.get_by_role("button",name="Vedi dettagli").click()
+ assert page.locator("#offer-dialog").is_visible() and "950,00" in page.locator("#detail-total").inner_text()
+ page.locator("#close-detail").click();page.locator(".catalog-card").first.locator(".card-fav").click()
+ page.locator("#favorites-toggle").click();assert page.locator(".catalog-card").count()==1
+ page.reload();assert page.locator("#favorite-count").inner_text()=="1"
+ page.locator("#favorites-toggle").click();assert page.locator(".catalog-card").count()==1
+ page.locator("#reset-filters").click();assert page.locator(".catalog-card").count()==2
+ page.locator("#max-price").fill("960");assert page.locator(".catalog-card").count()==1
+ page.locator("#reset-filters").click();page.get_by_role("button",name="Rolex",exact=True).click();assert page.locator(".catalog-card").count()==0
+ page.locator("#reset-filters").click()
  page.screenshot(path="/tmp/orologi-shop-test.png",full_page=True)
  # Collection: CRUD, partial estimate, reload, search and export/import.
  page.goto(base+"/app/index.html")
@@ -70,6 +84,7 @@ with sync_playwright() as pw:
  for path in ["/index.html","/shop/index.html","/app/index.html","/guide/full-set.html","/informazioni.html"]:
   page.goto(base+path)
   assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),path
+ page.goto(base+"/shop/index.html");page.screenshot(path="/tmp/orologi-shop-mobile.png",full_page=True)
  page.goto(base+"/app/index.html");page.screenshot(path="/tmp/orologi-app-mobile.png",full_page=True)
  assert not errors,errors
  browser.close()
